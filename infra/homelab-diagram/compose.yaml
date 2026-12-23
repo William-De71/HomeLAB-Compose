@@ -1,0 +1,22 @@
+# Source : https://github.com/Goblinmine/homelab-diagram
+# Le serveur ne fait que servir l'éditeur : rien n'est stocké côté serveur, les
+# schémas restent dans le navigateur de chaque visiteur (pas de volume).
+services:
+  homelab-diagram:
+    image: ghcr.io/goblinmine/homelab-diagram:${HOMELAB_DIAGRAM_TAG:-0.6}
+    container_name: homelab-diagram
+    restart: unless-stopped
+    ports:
+      # 8098 côté hôte par défaut : 8080 est pris par Zigbee2MQTT.
+      - "${HOMELAB_DIAGRAM_PORT:-8098}:8080"
+    environment:
+      # Assistant IA par MCP (/mcp) : désactivé tant que le jeton est vide.
+      HOMELAB_MCP_TOKEN: "${HOMELAB_MCP_TOKEN:-}"
+      # Export PNG/SVG par script (POST /api/export), sans authentification.
+      HOMELAB_EXPORT_API: "${HOMELAB_EXPORT_API:-false}"
+    # Pas de healthcheck : image « chiseled », sans shell ni curl.
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
