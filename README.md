@@ -9,7 +9,7 @@ Un dossier = un service autonome : `compose.yaml` + `.env.example` + `README.md`
 
 [![Vérification](https://github.com/William-De71/HomeLAB-Compose/actions/workflows/check-compose.yml/badge.svg)](https://github.com/William-De71/HomeLAB-Compose/actions/workflows/check-compose.yml)
 [![Docker Compose](https://img.shields.io/badge/Docker_Compose-v2-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
-[![Services](https://img.shields.io/badge/services-30-success)](#services)
+[![Services](https://img.shields.io/badge/services-31-success)](#services)
 [![Licence](https://img.shields.io/github/license/William-De71/HomeLAB-Compose)](LICENSE)
 [![Dernier commit](https://img.shields.io/github/last-commit/William-De71/HomeLAB-Compose)](https://github.com/William-De71/HomeLAB-Compose/commits/main)
 [![Stars](https://img.shields.io/github/stars/William-De71/HomeLAB-Compose?style=flat)](https://github.com/William-De71/HomeLAB-Compose/stargazers)
@@ -109,6 +109,7 @@ docker compose up -d
 | 📅 | [Kalendra](perso/kalendra) | [Source](https://github.com/William-De71/Kalendra) | `:5232` | bridge |
 | 📋 | [Projectory](perso/projectory) | [Source](https://github.com/William-De71/Projectory) | `:3001` | bridge |
 | 💿 | [JewelBox Music Library](perso/jewelbox) | [Source](https://github.com/William-De71/Jewelbox-Music-Library) | `:3002` | bridge |
+| 💶 | [Nos Comptes](perso/noscomptes) | [Source](https://github.com/William-De71/noscomptes) | `:3007` | bridge |
 
 🔒 = HTTPS obligatoire, servi par le service lui-même avec un certificat local :
 voir [HTTPS en local avec mkcert](docs/https-local.md).
