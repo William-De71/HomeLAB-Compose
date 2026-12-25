@@ -84,6 +84,10 @@ d'accueil depuis l'adresse en `https://`.
 - HTTPS local : renseigner `TLS_HOSTS` dans `.env` ; l'application génère son
   propre certificat (pas besoin de mkcert), à installer une fois par appareil
   depuis `/certificat`.
+- Mises à jour : signalées dans le menu. Pour le bouton « Mettre à jour
+  maintenant », décommenter `COMPOSE_PROFILES=updater` dans `.env`, y mettre un
+  `WATCHTOWER_TOKEN` (`openssl rand -hex 32`), puis `docker compose up -d`.
+  Watchtower a accès à Docker, mais n'agit que sur Nos Comptes et à sa demande.
 - Accès : réseaux privés uniquement (403 sinon), donc aussi via le VPN wg-easy ;
   `ALLOWED_NETWORKS` pour restreindre.
 - Version identique au compose du dépôt Nos Comptes, mais avec l'image publiée
